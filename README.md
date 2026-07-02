@@ -1,20 +1,21 @@
-# Repositorio Scripts #
+# Scripts Repository
 
-Este repositório contém os scripts para correr e manter o cluster do GKE
+This repository contains the scripts used to run and maintain the GKE cluster.
 
-## GitActions ##
+## GitHub Actions
 
-Ao empurrar alguma mudança para o reposítorio, os scripts são reaplicados, e qualquer mudança feita é aplicada no cluster. Caso os componentes sejam desligados manualmente (*kubectl delete deployments*, por exemplo), é necessário recorrer à ação "Rerun Jobs" para voltar a aplicar os scripts
+Whenever a change is pushed to the repository, the scripts are reapplied and any changes are applied to the cluster. If components are manually taken down (e.g. `kubectl delete deployments`), the "Rerun Jobs" action must be used to reapply the scripts.
 
-## Serviços ##
+## Services
 
-Todos os serviços incluém o configmap, o service (que expõe os serviços internamente uns para os outros),o  que deployment configura o deployment dito, os recursos e os probes. Além disso incluí também um secret (que configura as credenciais na ausência do screts manager) e o hpa, que configura o scaling da aplicação.
+All services include a ConfigMap, a Service (which exposes the services internally to one another), a Deployment (which configures the deployment itself), resource definitions, and probes. They also include a Secret (which configures credentials in the absence of a secrets manager) and an HPA, which configures application scaling.
 
-## Base de dados ##
+## Database
 
-Os scripts da base de dados não incluem secret nem hpa. Incluém o pvc, que configura o volume permanente na cloud, o service que expõe a bd internamente, e o importer para correr o programa python que insere os dados dos datasets na base de dados.
+The database scripts do not include a Secret or an HPA. They include a PVC, which configures the persistent volume in the cloud, a Service that exposes the database internally, and an importer to run the Python program that inserts dataset data into the database.
 
-## Outros scripts ##
+## Other Scripts
 
-Outros serviços incluidos são os serviços de monitoring em AuthForum, que incluem o Prometheus e o Grafana. Location também incluí deployments e services para o serviço de cache Aside.
-Por último, Ingress os routes publicos e espera que o Google Cloud atribua um IP externo ao programa.
+Other included services are the monitoring services for the Auth-Forum service, which include Prometheus and Grafana. The Location service also includes deployments and services for its cache-aside implementation.
+
+Finally, Ingress handles public routes and expects Google Cloud to assign an external IP to the application.
