@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-importer
+  namespace: cc2026
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:16-alpine
+          command:
+            - sh
+            - -c
+            - |
+              until pg_isready -h postgres-service -p 5432 -U $POSTGRES_USER; do
+                echo "Waiting for postgres to be ready..."
+                sleep 2
+              done
+              echo "Postgres is ready!"
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_USER
+      containers:
+        - name: db-importer
+          image: europe-west1-docker.pkg.dev/cloud-computing-proj-2026/cc2026/db-importer:latest
+          env:
+            - name: PG_HOST
+              value: "postgres-service"
+            - name: PG_LOCAL_PORT
+              value: "5432"
+            - name: SPREADSHEET_DIR
+              value: "/spreadsheets"
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_PASSWORD

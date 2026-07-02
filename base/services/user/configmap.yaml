@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-service-config
+  namespace: cc2026
+data:
+  SERVER_PORT: "8081"
+  GRPC_PORT: "50053"
+  LOCATION_GRPC_PORT: "50051"
+  SEARCH_GRPC_PORT: "50052"

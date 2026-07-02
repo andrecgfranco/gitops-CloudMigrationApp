@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: cc2026
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+
+    scrape_configs:
+      - job_name: 'auth-forum-service'
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ['auth-forum-service:8082']

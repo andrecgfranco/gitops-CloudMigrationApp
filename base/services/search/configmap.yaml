@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: search-service-config
+  namespace: cc2026
+data:
+  SERVER_PORT: "8083"
+  GRPC_PORT: "50052"
+  LOCATION_GRPC_PORT: "50051"

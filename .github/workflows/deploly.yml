@@ -1,0 +1,39 @@
+name: deployAll
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+        - uses: actions/checkout@v4
+        - uses: google-github-actions/auth@v2
+          with:
+            credentials_json: '${{ secrets.GCP_SA_KEY }}'
+            project_id: cloud-computing-proj-2026
+
+        - uses: google-github-actions/setup-gcloud@v2
+        - run : |
+            gcloud container clusters get-credentials cc2026-cluster --zone europe-west1 --project cloud-computing-proj-2026
+            gke-gcloud-auth-plugin --version || gcloud components install gke-gcloud-auth-plugin
+##            kubectl apply -k overlays/production
+           
+
+        - run : |
+            kubectl apply -f base/namespace.yaml
+            kubectl apply -f base/db/
+            sleep 50
+            kubectl apply -f base/services/location/
+            kubectl apply -f base/services/search/
+            kubectl apply -f base/services/user/
+            kubectl apply -f base/services/auth-forum/
+            kubectl apply -f base/services/auth-forum/monitoring/ 
+            kubectl apply -f base/ingress.yaml
+##CHECK IF MONITORING SHOULE BE CALLED SEPARATE, OR IF THE COMMAND IS REDUNDANT 

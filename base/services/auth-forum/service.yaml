@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-forum-service
+  namespace: cc2026
+  labels:
+    app: auth-forum-service
+spec:
+  type: ClusterIP      # not exposed externally — Ingress handles that
+  selector:
+    app: auth-forum-service
+  ports:
+    # Port must match configmap.yaml SERVER_PORT
+    - name: http
+      port: 8082
+      targetPort: 8082
+      protocol: TCP

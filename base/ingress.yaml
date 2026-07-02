@@ -1,0 +1,115 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: services-ingress
+  namespace: cc2026
+spec:
+  rules:
+    - http:
+        paths:
+          # User Service - API endpoints
+          - path: /api/v1/users
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 8081
+          # User Service - Swagger UI
+          - path: /users/swagger-ui
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 8081
+          # User Service - OpenAPI docs
+          - path: /users/v3/api-docs
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 8081
+          # Location Service - API endpoints
+          - path: /api/v1/locations
+            pathType: Prefix
+            backend:
+              service:
+                name: location-service
+                port:
+                  number: 8080
+          # Location Service - Swagger UI
+          - path: /locations/swagger-ui
+            pathType: Prefix
+            backend:
+              service:
+                name: location-service
+                port:
+                  number: 8080
+          # Location Service - OpenAPI docs
+          - path: /locations/v3/api-docs
+            pathType: Prefix
+            backend:
+              service:
+                name: location-service
+                port:
+                  number: 8080
+          # Auth Forum Service - Auth endpoints
+          - path: /api/v1/auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-forum-service
+                port:
+                  number: 8082
+          # Auth Forum Service - Forum endpoints
+          - path: /api/v1/forum
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-forum-service
+                port:
+                  number: 8082
+          # Auth Forum Service - Swagger UI
+          - path: /auth-forum/swagger-ui
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-forum-service
+                port:
+                  number: 8082
+          # Auth Forum Service - OpenAPI docs
+          - path: /auth-forum/v3/api-docs
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-forum-service
+                port:
+                  number: 8082
+          # Search Service - API endpoints
+          - path: /api/v1/search
+            pathType: Prefix
+            backend:
+              service:
+                name: search-service
+                port:
+                  number: 8083
+          # Search Service - Swagger UI
+          - path: /search/swagger-ui
+            pathType: Prefix
+            backend:
+              service:
+                name: search-service
+                port:
+                  number: 8083
+          # Search Service - OpenAPI docs
+          - path: /search/v3/api-docs
+            pathType: Prefix
+            backend:
+              service:
+                name: search-service
+                port:
+                  number: 8083  
+# Dummy Change 1
+            
